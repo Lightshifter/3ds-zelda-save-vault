@@ -1,0 +1,11 @@
+build/
+deps/
+packages/
+*.cia
+*.3dsx
+*.bnr
+*.icn
+*.elf
+*.o
+preview*.png
+__pycache__/
