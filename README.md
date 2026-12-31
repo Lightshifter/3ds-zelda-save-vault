@@ -8,7 +8,7 @@ A save backup and restore tool for Wind Waker and Twilight Princess .gci saves (
 
 - **Version:** 1.0
 - **Title ID:** `000400000F3B7400`
-- **Console:** New Nintendo 3DS only. Tested on a New Nintendo 3DS XL.
+- **Console:** New Nintendo 3DS only. Confirmed working on a New Nintendo 3DS XL.
 - **Author:** Lightshifter
 - **License:** MIT
 
@@ -40,8 +40,12 @@ Y backs up all; X deletes the selected backup after confirmation; B cancels; SEL
 
 Build: make clean && make
 Verify package: python3 verify_cia.py
-Run host tests and generate simulated previews: make preview
+Run the host checks and generate simulated screenshots: make screenshots-host
 
 ## Third-party notices
 
 The app code is MIT licensed (see LICENSE). It is built with devkitARM and libctru (zlib license). The bitmap fonts are rasterised from Barlow (and, where used, Rajdhani or Marcellus), which are licensed under the SIL Open Font License 1.1; see licenses/OFL-1.1.txt.
+
+## Disclaimer
+
+Unofficial homebrew, use at your own risk. Not affiliated with Nintendo.

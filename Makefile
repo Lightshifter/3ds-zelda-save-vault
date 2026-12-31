@@ -6,7 +6,7 @@ ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CFLAGS := -std=gnu11 -O2 -Wall -Wextra -Werror -ffunction-sections -fdata-sections $(ARCH) -D__3DS__ -I$(DEVKITPRO)/libctru/include
 SPECS := 3dsx.specs
 
-.PHONY: all clean assets preview
+.PHONY: all clean assets screenshots-host
 all: Zelda-Save-Vault.cia Zelda-Save-Vault.3dsx
 
 assets:
@@ -34,11 +34,11 @@ Zelda-Save-Vault.cia: build/vault.elf vault.rsf icon.icn banner.bnr
 Zelda-Save-Vault.3dsx: build/vault.elf icon.icn
 	3dsxtool build/vault.elf $@ --smdh=icon.icn
 
-preview: source/main.c source/fonts.h source/vault.h source/ui.h tests/test.c
+screenshots-host: source/main.c source/fonts.h source/vault.h source/ui.h tests/test.c
 	mkdir -p build
 	gcc -std=gnu11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -DHOST_PREVIEW -DVAULT_TEST tests/test.c -lm -o build/test
 	./build/test
-	python3 make_preview.py
+	python3 make_screenshots.py
 
 clean:
 	rm -rf build Zelda-Save-Vault.cia Zelda-Save-Vault.3dsx icon.icn banner.bnr

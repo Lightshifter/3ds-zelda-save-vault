@@ -7,5 +7,4 @@ packages/
 *.icn
 *.elf
 *.o
-preview*.png
 __pycache__/
